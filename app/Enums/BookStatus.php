@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Enums;
+
+enum BookStatus: string
+{
+    case AVAILABLE = 'Tersedia';
+    case UNAVAILABLE = 'Tidak Tersedia';
+    case LOAN = "Dipinjam";
+    case LOST = "Hilang";
+    case DAMAGED = "Rusak";
+
+
+    // mengembalikan semua nilai dan menghasilkan array
+    public static function options(): array
+    {
+        return collect(self::cases())->map(fn ($item) => [
+
+            'label' => $item->name,
+            'value' => $item->value,
+        ])->values()->toArray();
+
+    }
+}
