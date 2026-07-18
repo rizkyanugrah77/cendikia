@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('message');
             $table->string('url')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active');
             $table->timestamps();
         });
     }

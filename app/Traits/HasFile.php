@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Traits;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+
+trait HasFile
+{
+
+// Request, column = form, folder= folder penyimpanan
+    public function upload_file(Request $request, string $column, string $folder): ?string{
+        return $request->hasFile($column) ? $request->file($column)->store($folder) : null;
+    }
+
+
+    public function update_file(Request $request, Model $model, string $column, string $folder) {
+       if($request->hasFile($column)){
+        if ($model->column){
+            Storage::Delete($model->column);
+        }
+
+
+        $thumbnail = $request->file($column)->store($folder);
+       } else {
+           $thumbnail = $model->$column;
+       }
+       return $thumbnail;
+    }
+
+    public function delete_file(Model $model, string $column){
+        if($model->$column){
+            Storage::delete($model->$column);
+        }
+    }
+
+}
+
+
+
+
